@@ -1,0 +1,5 @@
+export type VehicleType = 'hatchback' | 'sedan' | 'suv' | 'van' | 'truck' | 'motorcycle'
+export type ConditionLevel = 'light' | 'moderate' | 'heavy'
+export type PackageTier = 'essential' | 'enhanced' | 'premium' | 'ultimate'
+export type Frequency = 'one-off' | 'monthly' | 'fortnightly'
+export type YesNo = 'yes' | 'no'

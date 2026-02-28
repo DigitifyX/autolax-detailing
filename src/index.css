@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+.kq-selectable {
+  forced-color-adjust: none;
+}
+
+:root {
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+
+  --al-background: #FFFFFF;
+  --al-background-light: #F8FAFC;
+  --al-background-dark: #F1F5F9;
+  --al-primary: #1E293B;
+  --al-primary-light: #334155;
+  --al-primary-dark: #0F172A;
+  --al-accent: #F59E0B;
+  --al-accent-light: #FBBF24;
+  --al-accent-dark: #D97706;
+  --al-text: #1E293B;
+  --al-text-muted: rgba(30, 41, 59, 0.55);
+
+  background-color: var(--al-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --radius: 0.75rem;
+
+  --background: #FFFFFF;
+  --foreground: #1E293B;
+  --card: #F8FAFC;
+  --card-foreground: #1E293B;
+  --popover: #F8FAFC;
+  --popover-foreground: #1E293B;
+  --primary: #1E293B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F59E0B;
+  --secondary-foreground: #1E293B;
+  --muted: rgba(30, 41, 59, 0.06);
+  --muted-foreground: rgba(30, 41, 59, 0.5);
+  --accent: #F59E0B;
+  --accent-foreground: #1E293B;
+  --destructive: #ef4444;
+  --border: rgba(30, 41, 59, 0.12);
+  --input: rgba(30, 41, 59, 0.08);
+  --ring: #1E293B;
+}
+
+a { font-weight: 500; color: #1E293B; text-decoration: inherit; }
+a:hover { color: #0F172A; }
+
+body {
+  margin: 0; min-width: 320px; min-height: 100vh;
+  overflow-x: hidden; overflow-y: auto;
+  font-family: var(--font-body);
+  background-color: var(--al-background) !important;
+  color: var(--al-text);
+}
+html {
+  font-family: var(--font-body);
+  background-color: var(--al-background) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--al-primary);
+}
+h1 { font-size: 3.2em; line-height: 1.1; }
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-white text-[#1E293B];
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background-color: #FFFFFF !important;
+  }
+  html {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background-color: #FFFFFF !important;
+  }
+}
+
+@keyframes kq-fade-in-up { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes kq-slide-down { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes kq-pulse-glow { 0%,100%{ box-shadow:0 0 20px rgba(245,158,11,0.2); } 50%{ box-shadow:0 0 30px rgba(245,158,11,0.35); } }
+
+.kq-step-in { animation: kq-fade-in-up 240ms ease-out both; }
+.kq-stepbar-in { animation: kq-slide-down 220ms ease-out both; }
+.kq-glow { animation: kq-pulse-glow 2s ease-in-out infinite; }
+
+input, input::first-line { color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; caret-color:#1E293B !important; }
+input:not(:placeholder-shown) { background-color:rgba(30,41,59,0.04) !important; color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; border-color:rgba(30,41,59,0.2) !important; }
+input:focus:not(:placeholder-shown) { background-color:rgba(30,41,59,0.06) !important; color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; border-color:#1E293B !important; }
+input:placeholder-shown { background-color:rgba(30,41,59,0.03) !important; color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; border-color:rgba(30,41,59,0.15) !important; }
+input::placeholder { color:rgba(30,41,59,0.4) !important; }
+
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active {
+  -webkit-box-shadow:0 0 0 1000px #F8FAFC inset !important; color:#1E293B !important; -webkit-text-fill-color:#1E293B !important;
+  border-color:rgba(30,41,59,0.2) !important; transition:background-color 5000s ease-in-out 0s; caret-color:#1E293B !important;
+}
+
+select option { background:#FFFFFF; color:#1E293B; }
+select:not([value=""]):valid { background-color:rgba(30,41,59,0.04) !important; color:#1E293B !important; border-color:rgba(30,41,59,0.2) !important; }
+select:hover:not(:disabled) { border-color:#1E293B !important; box-shadow:0 1px 3px 0 rgba(30,41,59,0.1) !important; }
+select:focus:not(:disabled) { border-color:#1E293B !important; box-shadow:0 4px 6px -1px rgba(30,41,59,0.1) !important; }
+
+::-webkit-scrollbar { width:8px; height:8px; }
+::-webkit-scrollbar-track { background:rgba(30,41,59,0.03); border-radius:4px; }
+::-webkit-scrollbar-thumb { background:rgba(30,41,59,0.15); border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(30,41,59,0.25); }
+
+.glass-card { background:rgba(30,41,59,0.03); backdrop-filter:blur(10px); border:1px solid rgba(30,41,59,0.08); }
+.gradient-primary { background:linear-gradient(135deg, #1E293B 0%, #334155 100%); }
+.gradient-accent { background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
